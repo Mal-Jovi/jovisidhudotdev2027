@@ -1,0 +1,90 @@
+.dashes-screenshots {
+  grid-column: 1 / -1;
+}
+
+.dashes-gallery-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin-block-end: 0.75rem;
+  font-family: var(--font-dinosaur);
+  font-size: 0.875rem;
+}
+
+.dashes-gallery-controls fieldset {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  min-inline-size: 0;
+  border: 1px solid #d4d4d4;
+  border-radius: 0.5rem;
+}
+
+.dashes-gallery-controls legend {
+  color: #595959;
+  padding-inline: 0.25rem;
+}
+
+.dashes-gallery-controls label {
+  position: relative;
+}
+
+.dashes-gallery-controls input {
+  position: absolute;
+  opacity: 0;
+}
+
+.dashes-gallery-controls label span {
+  display: block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+.dashes-gallery-controls input:checked + span {
+  background: #262626;
+  color: #fff;
+}
+
+.dashes-gallery-controls input:focus-visible + span {
+  outline: 2px solid #262626;
+  outline-offset: 2px;
+}
+
+.dashes-gallery-images {
+  --gallery-gap: clamp(0.5rem, 3vw, 1.5rem);
+  --iphone-width: calc((100% - var(--gallery-gap)) * 2 / 9);
+  display: grid;
+  grid-template-columns:
+    calc(var(--iphone-width) * 2622 / 1206 * var(--mac-ratio))
+    var(--iphone-width);
+  justify-content: center;
+  align-items: start;
+  gap: var(--gallery-gap);
+  margin-block-start: 1rem;
+}
+
+.dashes-gallery-images figure {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.dashes-gallery-images figcaption {
+  margin-block-end: 0.5rem;
+}
+
+.dashes-gallery-images .project-screenshot {
+  border-radius: clamp(4px, 1.75vw, 18px);
+}
+
+.dashes-gallery-images[data-appearance="light"] .project-screenshot {
+  box-shadow: 0 0 0 1px #000;
+}
+
+@media (max-width: 666px) {
+  .dashes-gallery-images figcaption {
+    text-align: center;
+  }
+}

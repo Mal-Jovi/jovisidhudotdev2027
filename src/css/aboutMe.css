@@ -1,0 +1,105 @@
+.about-me,
+.about-page .github-stats {
+  width: 90%;
+  max-width: 720px;
+  padding-inline: 2rem;
+  margin-inline: auto;
+}
+
+.about-me {
+  font-family: var(--font-apolline);
+  font-weight: 400;
+  font-style: normal;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: clip;
+  padding-block: 2rem;
+
+  p {
+    font-family: inherit;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.25rem;
+  }
+}
+
+.logoWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35ch;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.telusLogo {
+  width: 4em;
+  height: 0.85em;
+  object-fit: contain;
+  /* Optional slight offset if you want it centered precisely against the font cap-height: */
+  transform: translateY(-0.08em);
+}
+
+.reactLogo {
+  width: 3em;
+  height: 0.85em;
+  object-fit: contain;
+  /* Optional slight offset if you want it centered precisely against the font cap-height: */
+  transform: translateY(-0.08em);
+}
+
+.nextjsLogo {
+  width: 3em;
+  height: 0.85em;
+  object-fit: contain;
+  /* Optional slight offset if you want it centered precisely against the font cap-height: */
+  transform: translateY(-0.08em);
+}
+
+@media (max-width: 900px) {
+  .about-me,
+  .about-page .github-stats {
+    max-width: 65%;
+  }
+}
+
+@media (max-width: 666px) {
+  #root:has(> .about-page) {
+    min-height: 100svh;
+  }
+
+  .pageContents.about-page {
+    height: 100svh;
+  }
+
+  .about-page > main {
+    padding-bottom: max(25px, env(safe-area-inset-bottom));
+  }
+
+  .about-me,
+  .about-page .github-stats {
+    max-width: 90%;
+    padding-inline: 0.5rem;
+  }
+
+  .about-me {
+    flex-shrink: 0;
+    overflow: visible;
+    padding-block: 3.25rem 1.75rem;
+
+    p {
+      margin: 0;
+      font-size: clamp(1rem, 4.6vw, 1.25rem);
+      line-height: 1.25;
+    }
+  }
+
+  .about-me:has(+ .github-stats) {
+    flex-grow: 3;
+  }
+
+  .about-page .github-stats {
+    padding-top: 0;
+    grid-template-rows: 0 auto 1fr;
+  }
+}

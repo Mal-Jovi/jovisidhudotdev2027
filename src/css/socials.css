@@ -1,0 +1,33 @@
+.socials {
+  flex-shrink: 0;
+  padding: 1rem 0;
+}
+
+.socials a {
+  display: inline-block;
+}
+
+.favicon {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+  margin: 0 0.5rem;
+}
+
+.header .socials {
+  display: flex;
+  padding: 0;
+}
+
+.header .socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.header .favicon {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+}

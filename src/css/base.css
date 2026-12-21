@@ -1,0 +1,81 @@
+.pageContents {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  margin-inline: auto;
+}
+
+main {
+  width: 100%;
+  min-height: 0; /* Prevents the flex child from overflowing the page contents. */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+  flex: 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-fade-in {
+    animation: fadeIn 0.5s ease-in;
+  }
+}
+
+/* Disable scrollbars */
+html,
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+:not(.projects-main, .about-page)::-webkit-scrollbar {
+  display: none;
+}
+
+@media (height < 600px), (max-width: 666px) {
+  .pageContents.about-page {
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+
+  .about-page > main {
+    flex: 1 0 auto;
+  }
+}
+
+main.projects-main {
+  overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.pageContents:not(.projects-index) main.projects-main::before {
+  content: "";
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  align-self: stretch;
+  flex: 0 0 1.5rem;
+  margin-block-end: -1.5rem;
+  background: linear-gradient(to bottom, Canvas, transparent);
+  pointer-events: none;
+}
+
+body {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
