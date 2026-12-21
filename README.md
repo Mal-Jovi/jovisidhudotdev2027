@@ -2,7 +2,7 @@
 
 [**jovisidhu.dev**](https://jovisidhu.dev) is my personal portfolio. I use it to share what I've built for web, desktop, and mobile, why I built it, and what I've been working on lately.
 
-This site used an existing repo with an outdated license, this new repo acts as the state of the website going forward for 2027 with the new license in place.
+This site used an existing repo with an outdated license, this new repo acts as the state of the website going forward for 2027 with the new license in place. Rest in Peace to my spectacular commit and PR history.
 
 ## Explore the site
 
