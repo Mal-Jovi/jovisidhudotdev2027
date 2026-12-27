@@ -1,19 +1,27 @@
 import { useId, useRef } from "react";
 import { NavLink, Outlet, useMatch } from "react-router-dom";
 import ProjectScrollIndicator from "./ProjectScrollIndicator";
+import noryoLogo from "../../assets/noryoLogo.png";
 import "../../css/projects.css";
+
+const logos = import.meta.glob("../../assets/dashesLogo.{png,svg}", {
+  eager: true,
+  import: "default",
+});
 
 const projectGroups = {
   Applications: [
     {
       path: "noryo",
       title: "Noryo",
+      logo: noryoLogo,
       type: "FullStack Desktop App",
       dates: "2026 – Present",
     },
     {
       path: "dashes",
       title: "Dashes",
+      logo: Object.values(logos)[0],
       type: "MacOS/iOS App",
       dates: "Released in Apple TestFlight",
     },
@@ -62,6 +70,9 @@ export default function ProjectsLayout() {
           <header className="projects-heading page-fade-in" key={project.path}>
             <h2 className="projects-title" id={projectTitleId}>
               {project.title}
+              {project.logo && (
+                <img className="project-title-logo" src={project.logo} alt="" />
+              )}
             </h2>
             {project.type && <p className="caption-text">{project.type}</p>}
             {project.dates && (

@@ -147,6 +147,26 @@
   text-decoration: none;
 }
 
+.project-group-links a[href$="/noryo"] {
+  --project-glow: #fcef81;
+}
+
+.project-group-links a[href$="/dashes"] {
+  --project-glow: #19bec9cc;
+}
+
+.project-group-links a:is(:hover, :focus-visible) {
+  text-shadow:
+    0 0 4px var(--project-glow, transparent),
+    0 0 12px var(--project-glow, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-group-links a {
+    transition: text-shadow 180ms ease-out;
+  }
+}
+
 .project-group-links a:hover,
 .project-group-links a[aria-current="page"] {
   color: inherit;
@@ -159,10 +179,22 @@
 }
 
 .projects-title {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
   margin: 0;
   font-family: var(--font-aquavit);
   font-weight: 400;
   font-size: 4rem;
+}
+
+.project-title-logo {
+  translate: 0 4px;
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
 }
 
 .caption-text {
