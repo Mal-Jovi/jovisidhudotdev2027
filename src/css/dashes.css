@@ -1,5 +1,6 @@
 .dashes-screenshots {
   grid-column: 1 / -1;
+  margin-block-end: 1.5rem;
 }
 
 .dashes-gallery-controls {
@@ -7,16 +8,16 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem 1.5rem;
-  margin-block-end: 0.75rem;
+  margin-block: 0.75rem 1.5rem;
   font-family: var(--font-dinosaur);
   font-size: 0.875rem;
 }
 
 .dashes-gallery-controls fieldset {
   display: flex;
-  gap: 2px;
+  gap: 4px;
   margin: 0;
-  padding: 2px;
+  padding: 4px;
   min-inline-size: 0;
   border: 1px solid #d4d4d4;
   border-radius: 0.5rem;
@@ -54,15 +55,11 @@
 }
 
 .dashes-gallery-images {
-  --gallery-gap: clamp(0.5rem, 3vw, 1.5rem);
-  --iphone-width: calc((100% - var(--gallery-gap)) * 2 / 9);
   display: grid;
-  grid-template-columns:
-    calc(var(--iphone-width) * 2622 / 1206 * var(--mac-ratio))
-    var(--iphone-width);
-  justify-content: center;
+  /* Match the displayed heights using each screenshot's aspect ratio. */
+  grid-template-columns: 1.4fr 0.46fr;
   align-items: start;
-  gap: var(--gallery-gap);
+  gap: clamp(0.5rem, 3vw, 1.5rem);
   margin-block-start: 1rem;
 }
 
@@ -75,8 +72,99 @@
   margin-block-end: 0.5rem;
 }
 
-.dashes-gallery-images .project-screenshot {
+.dashes-image-stack {
+  display: grid;
+  isolation: isolate;
+}
+
+.dashes-image-stack .project-screenshot {
+  grid-area: 1 / 1;
   border-radius: clamp(4px, 1.75vw, 18px);
+}
+
+.dashes-image-stack [aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashes-image-stack [aria-hidden="false"] {
+    z-index: 1;
+    transition: opacity 220ms ease-out;
+  }
+
+  /* Keep the previous screenshot underneath until the new one is opaque. */
+  .dashes-image-stack [aria-hidden="true"] {
+    transition: opacity 0s 220ms;
+  }
+}
+
+.dashes-widget-section {
+  --widget-gap: 3rem;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  column-gap: var(--widget-gap);
+  row-gap: 2rem;
+}
+
+@media (width > 666px) {
+  .dashes-widget-section {
+    --half-width: calc((100% - var(--widget-gap)) / 2);
+    grid-template-columns: var(--half-width) min(329px, var(--half-width));
+    justify-content: center;
+    row-gap: 0;
+  }
+
+  .dashes-widget-section > section {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashes-widget-section .projects-section-title {
+    align-self: end;
+  }
+
+  .dashes-widget-details {
+    display: grid;
+    align-content: space-between;
+  }
+
+  .dashes-widgets {
+    align-self: end;
+  }
+}
+
+.dashes-widget-header {
+  align-self: end;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.dashes-widgets {
+  margin-inline: auto;
+  width: min(100%, 329px);
+}
+
+.dashes-widget-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 310fr) minmax(0, 658fr);
+  gap: var(--widget-gap);
+  width: min(100%, 500px);
+  margin: 1.5rem auto 0;
+}
+
+.dashes-widget-preview {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dashes-widget-preview img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 15%));
 }
 
 .dashes-gallery-images[data-appearance="light"] .project-screenshot {
